@@ -2,10 +2,10 @@
 A new PvP mode created with BattleArena
 
 ## Gamemodes
-**Teams**
+### Teams
 - 1v1 (mole)
 - 2v2 (mole_2v2)
-**FFA**
+### FFA
 - last one standing (mole_everyone)
 - most kills (mole_most_kills)
 
