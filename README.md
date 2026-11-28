@@ -16,5 +16,5 @@ comming soon...
 2. Copy Battlearena/ in your plugins folder
 3. Copy TNTimer/ in your plugins folder
 4. Go to your Map
-5. pick your gamemode and run /<gamemode-alias> create ([gamemodes](#gamemodes) for more information)
+5. pick your gamemode and run `/<gamemode-alias> create` ([gamemodes](#gamemodes) for more information)
 6. read [additional notes](additional_notes.md)
