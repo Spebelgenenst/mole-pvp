@@ -1,0 +1,108 @@
+config-version: 1.0 # The config version, do not change!
+replace-scoreboard: true
+templates:
+  waiting:
+    title: "<gold>Mole PvP"
+    refresh-time: 1s
+    lines:
+      - simple:
+          lines:
+            - " "
+            - "<yellow>Map: <white>%map%"
+            - "<yellow>Waiting for players..."
+            - " "
+            - "<yellow>Players: <white>%online_players%/%max_players%"
+      - player-list:
+          max-entries: 8
+      - simple:
+          lines:
+            - " "
+            - "<white>your_server_ip"
+  countdown:
+    title: "<gold>Mole PvP"
+    refresh-time: 1s
+    lines:
+      - simple:
+          lines:
+            - " "
+            - "<yellow>Map: <white>%map%"
+            - "<yellow>Starting in <white>%remaining_start_time%"
+            - " "
+            - "<yellow>Players: <white>%online_players%/%max_players%"
+      - player-list:
+          max-entries: 8
+      - simple:
+          lines:
+            - " "
+            - "<white>your_server_ip"
+  ingame-list:
+    title: "<gold>Mole PvP"
+    refresh-time: 1s
+    lines:
+      - simple:
+          lines:
+            - " "
+            - "<yellow>Map: <white>%map%"
+            - "<yellow>Time remaining: <white>%time_remaining_short%"
+            - " "
+            - "<yellow>Players:"
+      - player-list:
+          max-entries: 8
+      - simple:
+          lines:
+            - " "
+            - "<white>your_server_ip"
+  ingame-list-alive:
+    title: "<gold>Mole PvP"
+    refresh-time: 1s
+    lines:
+      - simple:
+          lines:
+            - " "
+            - "<yellow>Map: <white>%map%"
+            - "<yellow>Time remaining: <white>%time_remaining_short%"
+            - " "
+            - "<yellow>Players:"
+      - player-list:
+          max-entries: 8
+          require-alive: true
+      - simple:
+          lines:
+            - " "
+            - "<white>your_server_ip"
+  ingame-top-kills:
+    title: "<gold>Mole PvP"
+    refresh-time: 1s
+    lines:
+      - simple:
+          lines:
+            - " "
+            - "<yellow>Map: <white>%map%"
+            - "<yellow>Time remaining: <white>%time_remaining_short%"
+            - " "
+            - "<yellow>Top kills:"
+      - top-stat:
+          stat: kills
+          max-entries: 8
+      - simple:
+          lines:
+            - " "
+            - "<white>your_server_ip"
+  ingame-top-team-kills:
+    title: "<gold>Mole PvP"
+    refresh-time: 1s
+    lines:
+      - simple:
+          lines:
+            - " "
+            - "<yellow>Map: <white>%map%"
+            - "<yellow>Time remaining: <white>%time_remaining_short%"
+            - " "
+            - "<yellow>Top teams:"
+      - top-team-stat:
+          stat: kills
+          max-entries: 8
+      - simple:
+          lines:
+            - " "
+            - "<white>your_server_ip"

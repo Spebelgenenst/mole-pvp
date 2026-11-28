@@ -1,0 +1,16 @@
+config-version: 1.0 # The config version, do not change!
+require-permission: false
+classes:
+  mole:
+    name: mole
+    items:
+      - stone_sword{unbreakable=true;enchantments=[knockback:2]}
+      - diamond_shovel{unbreakable=true;enchantments=[efficiency:3]}
+      - diamond_pickaxe{unbreakable=true}
+      - golden_apple{amount=8}
+      - tnt{amount=16}
+    equipment:
+      helmet: leather_helmet{unbreakable=true}
+      chestplate: leather_chestplate{unbreakable=true}
+      leggings: leather_leggings{unbreakable=true}
+      boots: leather_boots{unbreakable=true}

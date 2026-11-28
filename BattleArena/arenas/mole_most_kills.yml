@@ -10,6 +10,8 @@ team-options:
 modules:
   - arena-restoration
   - duels
+  - classes
+  - scoreboards
 lives:
   enabled: false
 victory-conditions:
@@ -29,29 +31,28 @@ events:
   on-leave:
     - clear-effects
     - restore{types=all}
+    - remove-scoreboard
   on-death:
     - respawn
   on-respawn:
     - delay{ticks=1}
     - teleport{location=team_spawn}
     - clear-effects
-    - clear-inventory
-    - give-item{item=stone_sword{unbreakable=true;enchantments=[knockback:1]};slot=0}
-    - give-item{item=diamond_shovel{unbreakable=true;enchantments=[efficiency:3]};slot=1}
-    - give-item{item=diamond_pickaxe{unbreakable=true};slot=2}
-    - give-item{item=golden_apple{amount=8};slot=3}
-    - give-item{item=tnt{amount=16};slot=4}
-    - teleport{location=team_spawn}
-    - give-effects{effects=[night_vision{duration=1000000;particles=false},health_boost{amplifier=10;duration=1000000;particles=false}]}
+    - give-effects{effects=[night_vision{duration=1000000;particles=false},haste{duration=30;amplifier=4},health_boost{amplifier=10;duration=1000000;particles=false}]}
     - health{health=60;hunger=20}
+    - equip-class{class=mole}
+    - play-sound{sound=block.note_block.pling;pitch=2;volume=1}
+  on-kill:
+    - give-item{item=tnt{amount=2}}
+    - give-item{item=golden_apple{amount=1}}
 options:
   - block-break{enabled=true}
   - block-place{enabled=true}
   - block-interact{enabled=true}
   - damage-entities{option=always}
-  - keep-inventory{enabled=true}
   - keep-experience{enabled=true}
   - item-drops{enabled=false}
+  - class-equipping{enabled=false}
 initial-phase: waiting
 phases:
   waiting:
@@ -59,6 +60,11 @@ phases:
     next-phase: countdown
     options:
       - damage-players{option=never}
+    events:
+      on-join:
+        - apply-scoreboard{scoreboard=waiting}
+      on-start:
+        - apply-scoreboard{scoreboard=waiting}
   countdown:
     allow-join: true
     allow-spectate: true
@@ -67,6 +73,11 @@ phases:
     countdown-time: 15s
     options:
       - damage-players{option=never}
+    events:
+      on-join:
+        - apply-scoreboard{scoreboard=countdown}
+      on-start:
+        - apply-scoreboard{scoreboard=countdown}
   ingame:
     allow-join: false
     allow-spectate: true
@@ -75,14 +86,11 @@ phases:
       - damage-players{option=other_team}
     events:
       on-start:
-        - give-item{item=stone_sword{unbreakable=true;enchantments=[knockback:1]};slot=0}
-        - give-item{item=diamond_shovel{unbreakable=true;enchantments=[efficiency:3]};slot=1}
-        - give-item{item=diamond_pickaxe{unbreakable=true};slot=2}
-        - give-item{item=golden_apple{amount=8};slot=3}
-        - give-item{item=tnt{amount=16};slot=4}
+        - apply-scoreboard{scoreboard=ingame-top-kills}
         - teleport{location=team_spawn}
         - give-effects{effects=[night_vision{duration=1000000;particles=false},haste{duration=30;amplifier=4},health_boost{amplifier=10;duration=1000000;particles=false}]}
         - health{health=60;hunger=20}
+        - equip-class{class=mole}
         - play-sound{sound=block.note_block.pling;pitch=2;volume=1}
   victory:
     allow-join: false
@@ -93,6 +101,7 @@ phases:
       on-complete:
         - leave
         - restore-arena
+        - remove-scoreboard
       on-victory:
         - send-message{message=<green>Congrats, you won!</green>}
         - play-sound{sound=entity.player.levelup;pitch=1;volume=1}
