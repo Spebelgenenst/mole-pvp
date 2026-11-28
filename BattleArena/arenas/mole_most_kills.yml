@@ -50,6 +50,7 @@ options:
   - block-place{enabled=true}
   - block-interact{enabled=true}
   - damage-entities{option=always}
+  - keep-inventory{enabled=true}
   - keep-experience{enabled=true}
   - item-drops{enabled=false}
   - class-equipping{enabled=false}
